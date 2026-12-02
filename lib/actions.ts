@@ -4,6 +4,8 @@ import { z } from 'zod';
 import { sql } from '@vercel/postgres';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { auth, signIn } from '@/auth';
+import { AuthError } from 'next-auth';
 
 const currentYear = new Date().getFullYear();
 
@@ -47,7 +49,19 @@ function cleanTechnologies(text: string): string {
         .join(',');
 }
 
+// Only the signed-in owner may change data (checked inside every action)
+async function requireOwnerSession() {
+    const session = await auth();
+    if (!session?.user) {
+        throw new Error('Not authenticated');
+    }
+    return session;
+}
+
 export async function createProject(prevState: State, formData: FormData): Promise<State> {
+    // 0. Only the signed-in owner may change projects
+    await requireOwnerSession();
+    
     // 1. Check the raw values against the schema
     const parsed = CreateProjectSchema.safeParse({
         title: formData.get('title'),
@@ -80,12 +94,16 @@ export async function createProject(prevState: State, formData: FormData): Promi
         return { message: 'Database Error: Failed to create project.' };
     }
 
-    // 4. Outside try: refresh the projects page, then send the user back to it
-    revalidatePath('/projects');
-    redirect('/projects');
+    // 4. Outside try: refresh the public pages and my dashboard list, then go back to the list
+    revalidatePath('/projects', 'layout');
+    revalidatePath('/dashboard/projects');
+    redirect('/dashboard/projects');
 }
 
 export async function updateProject(id: number, formData: FormData) {
+    // 0. Only the signed-in owner may change projects
+    await requireOwnerSession();
+
     // 1. The id comes from bind, but never trust values sent from the browser
     if (!Number.isInteger(id) || id < 1) {
         throw new Error('Invalid project id.');
@@ -124,12 +142,16 @@ export async function updateProject(id: number, formData: FormData) {
         throw new Error('Failed to update project. Please try again later.');
     }
 
-    // 4. Outside try: refresh the projects page, then send the user back to it
-    revalidatePath('/projects');
-    redirect('/projects');
+    // 4. Outside try: refresh the public pages and my dashboard list, then go back to the list
+    revalidatePath('/projects', 'layout');
+    revalidatePath('/dashboard/projects');
+    redirect('/dashboard/projects');
 }
 
 export async function deleteProject(id: number) {
+    // 0. Only the signed-in owner may delete projects
+    await requireOwnerSession();
+
     // 1. Never trust the id: it is sent from the browser
     if (!Number.isInteger(id) || id < 1) {
         throw new Error('Invalid project id.');
@@ -143,6 +165,26 @@ export async function deleteProject(id: number) {
         throw new Error('Failed to delete project. Please try again later.');
     }
 
-    // 3. Outside try: refresh /projects AND every page under it (opensource, school)
+    // 3. Outside try: refresh the public pages and my dashboard list
     revalidatePath('/projects', 'layout');
+    revalidatePath('/dashboard/projects');
+}
+
+export async function authenticate(
+    prevState: string | undefined,
+    formData: FormData,
+) {
+    try {
+        await signIn('credentials', formData);
+    } catch (error) {
+        if (error instanceof AuthError) {
+            switch (error.type) {
+                case 'CredentialsSignin':
+                    return 'Invalid email or password.';
+                default:
+                    return 'Something went wrong.';
+            }
+        }
+        throw error; // re-throw so Next.js handles redirects correctly
+    }
 }

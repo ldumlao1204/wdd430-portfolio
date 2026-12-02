@@ -6,7 +6,7 @@ import { updateProject } from '@/lib/actions';
 const inputClasses =
     'w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500';
 
-export default async function EditProjectPage(props: PageProps<'/projects/[id]/edit'>) {
+export default async function EditProjectPage(props: PageProps<'/dashboard/projects/[id]/edit'>) {
     // 1. Read the id from the URL: "5" → 5
     const params = await props.params;
     const id = Number(params.id);
@@ -69,7 +69,7 @@ export default async function EditProjectPage(props: PageProps<'/projects/[id]/e
                     >
                         Save Changes
                     </button>
-                    <Link href="/projects" className="text-blue-700 hover:underline underline-offset-4">Cancel</Link>
+                    <Link href="/dashboard/projects" className="text-blue-700 hover:underline underline-offset-4">Cancel</Link>
                 </div>
             </form>
         </section>
