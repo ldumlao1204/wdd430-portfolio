@@ -15,8 +15,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Leilany Dumlao | Portfolio",
+  title: {
+    template: "%s | Leilany Dumlao",
+    default: "Leilany Dumlao | Portfolio",
+  },
   description: "Personal portfolio website for Leilany Dumlao",
+  metadataBase: new URL("https://wdd430-portfolio-delta-one.vercel.app"),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

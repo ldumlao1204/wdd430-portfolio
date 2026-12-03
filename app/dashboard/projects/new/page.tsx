@@ -1,4 +1,9 @@
+import type { Metadata } from 'next';
 import CreateProjectForm from './create-project-form';
+
+export const metadata: Metadata = {
+    title: 'Add Project',
+};
 
 export default function CreateProjectPage() {
     return (

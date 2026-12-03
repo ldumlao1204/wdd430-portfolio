@@ -1,3 +1,10 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+    title: 'Contact',
+    description: 'How to contact Leilany Dumlao.',
+};
+
 export default function ContactPage() {
     return (
         <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-12">

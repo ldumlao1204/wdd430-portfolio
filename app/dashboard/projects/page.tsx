@@ -1,6 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getProjects } from '@/lib/projects-db';
 import { EditButton, DeleteButton } from '@/components/ProjectActions';
+
+export const metadata: Metadata = {
+    title: 'Manage Projects',
+};
 
 export default async function DashboardProjectsPage() {
     const projects = await getProjects();

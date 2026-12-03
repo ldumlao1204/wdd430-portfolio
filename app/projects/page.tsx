@@ -1,7 +1,13 @@
+import type { Metadata } from 'next';
 import ProjectList from '@/components/ProjectList';
 import ProjectSearch from '@/components/ProjectSearch';
 import Pagination from '@/components/Pagination';
 import { fetchFilteredProjects, fetchProjectsPages } from '@/lib/projects-db';
+
+export const metadata: Metadata = {
+    title: 'Projects',
+    description: 'Browse and search the web development projects built by Leilany Dumlao.',
+};
 
 export default async function ProjectsPage(props: PageProps<'/projects'>) {
     const searchParams = await props.searchParams;

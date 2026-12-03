@@ -1,6 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { auth } from '@/auth';
 import SignOutButton from '@/components/SignOutButton';
+
+export const metadata: Metadata = {
+    title: 'Dashboard',
+};
 
 export default async function DashboardPage() {
     const session = await auth();

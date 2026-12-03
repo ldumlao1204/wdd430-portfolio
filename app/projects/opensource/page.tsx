@@ -1,5 +1,11 @@
+import type { Metadata } from 'next';
 import ProjectList from '@/components/ProjectList';
 import { getProjects } from '@/lib/projects-db'; // Step 3: data comes from the database module
+
+export const metadata: Metadata = {
+    title: 'Open Source Projects',
+    description: 'Open source web projects by Leilany Dumlao.',
+};
 
 export default async function OpenSourceProjectsPage() { // Step 2: async Server Component
     const projects = await getProjects('opensource'); // Step 2: "fetch directly in the component"

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import SkillCard from '@/components/SkillCard';
 import TimelineItem from '@/components/TimelineItem';
 import ContactCard from '@/components/ContactCard';
@@ -16,6 +17,11 @@ const milestones = [
     { year: '2026', title: 'CSE 341: Web Services', description: 'Built REST APIs with Node.js, Express, MongoDB and GitHub login.' },
     { year: '2026', title: 'WDD 430: Web Full-Stack Development', description: 'Learning React and Next.js by building this portfolio.' },
 ];
+
+export const metadata: Metadata = {
+    title: 'About',
+    description: 'Learn about Leilany Dumlao: skills, courses, and how to get in touch.',
+};
 
 export default function About() {
     return (

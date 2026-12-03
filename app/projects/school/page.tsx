@@ -1,6 +1,12 @@
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import SchoolProjectList from '@/components/SchoolProjectList';
 import ProjectListSkeleton from '@/components/ProjectListSkeleton';
+
+export const metadata: Metadata = {
+    title: 'School Projects',
+    description: 'Projects Leilany Dumlao built for BYU-Pathway web development courses.',
+};
 
 export default function SchoolProjectsPage() {
     return (

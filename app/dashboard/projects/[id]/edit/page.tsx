@@ -1,7 +1,12 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProjectById } from '@/lib/projects-db';
 import { updateProject } from '@/lib/actions';
+
+export const metadata: Metadata = {
+    title: 'Edit Project',
+};
 
 const inputClasses =
     'w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500';
