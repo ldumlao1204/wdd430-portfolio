@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { connection } from 'next/server';
 import { auth } from '@/auth';
 import SignOutButton from '@/components/SignOutButton';
 
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage() {
+    await connection();
     const session = await auth();
     const user = session?.user;
 
